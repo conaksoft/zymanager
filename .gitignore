@@ -2,6 +2,7 @@
 .build/
 .swiftpm/
 build/
+target/
 brand/node_modules/
 *.xcodeproj/xcuserdata/
 # Logo drafts stay local (node brand/render.mjs / render-z.mjs regenerate them); only the chosen icon is tracked

@@ -1,0 +1,38 @@
+[package]
+name = "zymanager"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Task manager, storage cleaner and app uninstaller for macOS"
+authors = ["Conaksoft <contact@conaksoft.com>"]
+license-file = "LICENSE"
+repository = "https://github.com/conaksoft/zymanager"
+publish = false
+
+[[bin]]
+name = "ZyManager"
+path = "src/main.rs"
+
+[dependencies]
+objc2 = "0.6"
+objc2-foundation = "0.3"
+objc2-app-kit = "0.3"
+block2 = "0.6"
+dispatch2 = "0.3"
+libc = "0.2"
+serde_json = "1"
+
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 1
+debug = false
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
