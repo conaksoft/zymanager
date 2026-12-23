@@ -16,6 +16,8 @@ VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
 
 case "$MODE" in
     --release)
+        # The program names the source files of its libraries; without this they'd start with this Mac's user name.
+        export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$HOME=~"
         for target in aarch64-apple-darwin x86_64-apple-darwin; do
             rustup target add "$target" >/dev/null 2>&1
             cargo build --release --target "$target"
