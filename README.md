@@ -9,7 +9,7 @@
 
 ## Overview
 
-**ZyManager** is a native macOS app by [Conaksoft](https://conaksoft.com) that brings the Windows Task Manager to the Mac and adds what developers miss most on it: a cleaner that knows which folders can be safely deleted and recreated.
+**ZyManager** is a native macOS app by [Conaksoft](https://conaksoft.com) that gives the Mac a task manager like the one on Windows, and adds what developers miss most: a cleaner that knows which folders can be safely deleted and recreated.
 
 - **Task manager:** see what uses the CPU, memory, disk, network and GPU, end what misbehaves, and decide what starts with the Mac.
 - **Storage:** Xcode DerivedData, simulator caches, Gradle, Android SDK versions, npm, Flutter/Dart, pip, Composer, Homebrew and more, with the space each one takes. It cleans only after you confirm.
@@ -18,9 +18,17 @@ It is written in Rust on top of AppKit: an app of less than 5 MB that uses about
 
 **Who is it for?** Anyone who misses Task Manager on a Mac, and developers who work with several stacks (Flutter, TypeScript, Python, PHP, iOS, Android) on a Mac with a small SSD or 8 GB of RAM.
 
+<p align="center">
+  <img src="docs/overview.webp" alt="The Overview page: free disk space, how much can be cleaned safely, live CPU, memory, disk, Wi-Fi and GPU graphs, and which tools take the most space" width="860">
+</p>
+
 ## Key Features
 
 ### Task manager
+
+<p align="center">
+  <img src="docs/processes.webp" alt="The Processes page: apps and background processes with their CPU, memory, disk, network, GPU and power usage" width="860">
+</p>
 
 - **Processes:** Apps, background processes and macOS's own, grouped the way you know them (all Chrome helpers under Chrome), with CPU, memory, disk, network, GPU and power usage in a heat map. End a task or a whole process tree, suspend and resume it, turn on efficiency mode, set its priority, or create a report of what it's doing.
 - **Performance:** Live graphs for CPU (overall or per core, with clock speed and power), memory, every disk, Wi-Fi, Ethernet and GPU.
@@ -31,12 +39,20 @@ It is written in Rust on top of AppKit: an app of less than 5 MB that uses about
 - **Menu bar:** Swap, CPU or network speed always visible, with a summary and the busiest apps one click away.
 - **As you like it:** Update speed, always on top, which page opens first, start at login, light and dark mode.
 
+<p align="center">
+  <img src="docs/performance.webp" alt="The Performance page: a live CPU graph next to memory, disks, Wi-Fi and GPU" width="860">
+</p>
+
 ### Storage
 
 - **Developer caches:** Scans the known cache folders of Xcode, Android/Gradle, Flutter/Dart, Node.js (npm, Yarn, pnpm, Bun), Python (pip, uv, Poetry), PHP (Composer), Homebrew, CocoaPods, VS Code, Cursor and Chrome. Each item is labelled *Regenerable* or *Caution*. Caches you moved to an external disk are found through their links, and the overview counts only what frees space on the Mac's own disk.
 - **Project dependencies:** Finds `node_modules`, `.dart_tool`, Flutter `build`, `.next`, Gradle `.gradle`, `Pods`, Composer `vendor`, Rust `target`, Swift `.build`, Unity `Library` and Python virtual environments in your project folders, shows when you last touched each project and the command that restores it.
 - **App uninstaller:** Lists third-party apps with size, version and last-used date, highlights apps you haven't opened for 90+ days, and finds the files each app leaves in `~/Library` (support files, caches, containers, preferences, saved state). Files that another installed app uses too are left out, and those that match only by name are yours to select. The app goes to the Trash like in Finder.
 - **Safe by default:** Nothing is deleted without a confirmation screen that lists every folder and the space it frees. A project you've worked on since the scan is left alone, even if you selected it as old. You can move items to the Trash instead of deleting them.
+
+<p align="center">
+  <img src="docs/caches.webp" alt="The Caches page: Gradle, Android and Xcode caches with their size, what they are and whether they can be recreated" width="860">
+</p>
 
 ### Everywhere
 
@@ -109,7 +125,7 @@ ZyManager is **source available** under the [PolyForm Noncommercial License 1.0.
 
 ## Türkçe Özet
 
-**ZyManager**, [Conaksoft](https://conaksoft.com) tarafından geliştirilen, Windows'taki Görev Yöneticisi'ni Mac'e getiren ve yazılımcılar için depolama temizliği ekleyen bir macOS uygulamasıdır. Rust ile yazılmıştır.
+**ZyManager**, [Conaksoft](https://conaksoft.com) tarafından geliştirilen, Windows'taki Görev Yöneticisi'nin benzerini Mac'e getiren ve yazılımcılar için depolama temizliği ekleyen bir macOS uygulamasıdır. Rust ile yazılmıştır.
 
 - **Görev Yöneticisi:** İşlemler (CPU, bellek, disk, ağ, GPU ve güç kullanımı), canlı performans grafikleri, uygulama geçmişi, başlangıç uygulamaları, kullanıcılar, ayrıntılar ve hizmetler. Görevi ya da işlem ağacını sonlandırabilir, askıya alabilir, önceliğini değiştirebilirsiniz.
 - **Depolama:** Xcode, Android/Gradle, Flutter, Node.js, Python, PHP ve Homebrew önbelleklerini, projelerdeki `node_modules`, `.dart_tool` ve `build` gibi klasörleri bulur; neyin güvenle silinebileceğini gösterir ve yalnızca onayınızla temizler. Uygulamaları `~/Library` altındaki kalıntı dosyalarıyla birlikte kaldırabilir.
